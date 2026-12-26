@@ -77,7 +77,7 @@ The AI does not independently determine which requirements are accepted as confi
 Clone the repository:
 
 ```bash
-git clone https://github.com/lonely-raccon2006/BriefReady.git
+git clone https://github.com/lonely-raccon1109/BriefReady.git
 cd BriefReady
 ```
 
