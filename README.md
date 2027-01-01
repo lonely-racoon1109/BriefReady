@@ -86,7 +86,7 @@ npm start
 
 ## Screenshots
 
-![demo](demo.png)
+![[demo.png]]
 
 ## Limitations
 
