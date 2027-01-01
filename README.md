@@ -1,17 +1,14 @@
 # BriefReady
 
-**Turn unstructured client requests into clear, evidence-backed project briefs.**
-
 BriefReady is an AI-assisted requirements analysis tool for freelancers, developers and agencies. It converts informal client requests into structured project reviews, identifies missing or ambiguous requirements, and generates prioritised clarification questions.
 
 Its core principle is:
-
 > **The AI proposes. Code verifies.**
 
 ## The Problem
 
 Client requests often contain vague expectations, incomplete details and conflicting instructions.
-When developers fill these gaps with assumptions, misunderstandings can lead to scope creep, rework and disagreements.
+Sometimes developers fill these gaps with assumptions, misunderstandings which can lead to scope creep, rework and disagreements.
 BriefReady helps prevent this by separating what the client explicitly stated from what needs clarification and what has not been mentioned.
 
 ## How It Works
@@ -100,8 +97,6 @@ A quotation check confirms that words appear in the source text. It does not gua
 The current version analyses one project request at a time. It does not yet include user accounts, persistent project storage, client replies or collaborative project workflows.
 
 Live analysis also depends on the configured AI provider, API credentials and provider availability.
-
-Generated briefs are drafts for discussion. They are not contracts or proof of client approval.
 
 For live analysis, submitted text is sent to the configured third-party AI provider. Users should avoid submitting passwords, sensitive personal information or confidential material they are not authorised to share.
 
