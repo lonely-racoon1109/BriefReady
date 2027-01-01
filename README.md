@@ -11,27 +11,15 @@ Its core principle is:
 ## The Problem
 
 Client requests often contain vague expectations, incomplete details and conflicting instructions.
-
-A request such as *"Build a modern website quickly"* may sound straightforward, but it leaves important questions unanswered:
-
-- What exactly needs to be delivered?
-- Which pages and features are required?
-- What is the deadline and budget?
-- Who is responsible for providing content and assets?
-- What does successful completion look like?
-
 When developers fill these gaps with assumptions, misunderstandings can lead to scope creep, rework and disagreements.
-
 BriefReady helps prevent this by separating what the client explicitly stated from what needs clarification and what has not been mentioned.
 
 ## How It Works
 
-**Analysis pipeline**
-
 1. The user submits a natural-language project description.
-2. The backend validates the input and sends it to the configured AI model.
+2. Backend validates the input and sends it to the configured AI model.
 3. The AI proposes requirements, classifications and supporting quotations.
-4. A JavaScript verification layer checks quotations against the original request and applies deterministic rules.
+4. Verification layer checks quotations against the original request and applies deterministic rules.
 5. Unsupported findings are rejected or corrected, and the remaining findings are organised into decision categories.
 6. The application calculates project readiness and generates a structured brief with clarification questions.
 
@@ -66,12 +54,6 @@ The AI does not independently determine which requirements are accepted as confi
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js and npm
-- Git
-- A Groq API key for live analysis
-
 ### Installation
 
 Clone the repository:
@@ -95,40 +77,19 @@ For live AI analysis, create a `.env` file in the project root:
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-20b
 ```
-
-`GROQ_MODEL` is optional if the application already defines a default.
-
 Keep API credentials on the server. Never commit your `.env` file or expose API keys in frontend code.
 
 ### Running Locally
 
-Check the available scripts:
-
 ```bash
 npm start
 ```
-
-Run the development or start command defined in `package.json`.
 
 **Demo mode does not require an API key.** Live analysis requires a valid API key and available provider quota.
 
 ## Screenshots
 
 ![demo](demo.png)
-
-## Current Implementation
-
-The current version provides a working requirements-analysis workflow, including:
-
-- Natural-language project input.
-- AI-assisted requirement extraction.
-- Evidence checking and rule-based verification.
-- Requirement classification across 13 decision categories.
-- Project readiness calculation.
-- Structured brief and clarification-question generation.
-- A pre-computed bakery example for demonstrating the workflow without an API request.
-
-The bakery example can be used to explore the application's analysis and review interface without relying on live AI provider availability.
 
 ## Limitations
 
@@ -144,18 +105,4 @@ Generated briefs are drafts for discussion. They are not contracts or proof of c
 
 For live analysis, submitted text is sent to the configured third-party AI provider. Users should avoid submitting passwords, sensitive personal information or confidential material they are not authorised to share.
 
-## Future Development
 
-- **Client reply workflow:** Allow clients to answer outstanding clarification questions.
-- **Evidence-aware re-analysis:** Combine original requests and client replies while preserving their separate sources.
-- **Dynamic readiness:** Update project completeness as new answers are verified.
-- **Improved brief presentation:** Generate cleaner, more client-ready project documents.
-- **Expanded evaluation:** Evaluate classification accuracy, false-confirmed findings and response time using a manually labelled dataset.
-
-## Project Philosophy
-
-BriefReady is built around one important distinction:
-
-**AI can interpret a request, but it should not be trusted to establish facts without verification.**
-
-By combining language-model extraction with deterministic checks, BriefReady aims to make project requirements more transparent, traceable and easier to agree upon.
